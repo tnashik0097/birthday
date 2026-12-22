@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dear Bondhu</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;justify-content:center;align-items:center;
+ text-align:center;font-family:Arial,sans-serif;
+ color:white;overflow-x:hidden;
+ background:linear-gradient(135deg,#18002e,#7414a6,#ef398c);
+ padding:20px 0;
+}
+.card{
+ width:94%;max-width:430px;padding:28px 18px;
+ border:1px solid #ffffff80;border-radius:28px;
+ background:#ffffff20;
+ box-shadow:0 0 40px #ff80c8;
+}
+h1{
+ font-size:43px;color:#ffe66d;
+ text-shadow:0 0 18px #ffb700;
+ animation:glow 1.5s infinite alternate;
+}
+@keyframes glow{to{text-shadow:0 0 30px white}}
+.name{font-size:29px;color:#ffc0e5;font-weight:bold}
+p{font-size:17px;line-height:1.8}
+button{
+ padding:15px 25px;border:0;border-radius:30px;
+ background:linear-gradient(90deg,#ffe66d,#ff8acb);
+ color:#79005d;font-size:17px;font-weight:bold;
+ cursor:pointer;
+}
+#gift{display:none;margin-top:30px}
+.box{
+ position:relative;width:150px;height:100px;
+ margin:45px auto 30px;
+ background:#fa247e;border-radius:8px;
+}
+.box:before{
+ content:"";position:absolute;
+ left:60px;top:0;width:30px;height:100%;
+ background:#ffd700;
+}
+.lid{
+ position:absolute;top:-25px;left:-10px;
+ width:170px;height:30px;
+ background:#ff65ae;border-radius:7px;
+ transform-origin:left bottom;z-index:2;
+}
+.lid:after{
+ content:"🎀";position:absolute;
+ left:65px;top:-32px;font-size:35px;
+}
+.open .lid{animation:open 1.3s forwards}
+@keyframes open{
+ to{transform:rotate(-115deg) translateY(-35px)}
+}
+#message{display:none;animation:appear 1.5s}
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.heart{
+ position:fixed;bottom:-30px;
+ animation:float 6s linear forwards;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+ <div style="font-size:50px">🎂🎈🎉</div>
+ <h1>HAPPY<br>BIRTHDAY</h1>
+
+ <div class="name">❤️ DEAR BONDHU ❤️</div>
+
+ <p>✨ আজকের দিনটা তোর জন্য স্পেশাল! ✨</p>
+ <p>🥳 Let's Celebrate Your Day 🥳</p>
+
+ <button id="openBtn" onclick="openGift()">
+ 🎁 OPEN YOUR GIFT
+ </button>
+
+ <div id="gift">
+  <h2>🎁 YOUR SURPRISE 🎁</h2>
+
+  <div class="box" id="box">
+   <div class="lid"></div>
+  </div>
+
+  <div id="message">
+   <h2>💖 Dear Tushar 💖</h2>
+   <h2>শুভ জন্মদিন বন্ধু! 🎂</h2>
+
+   <p>
+   জীবনে যতই ব্যস্ততা আসুক,<br>
+   আমাদের বন্ধুত্ব যেন কখনো হারিয়ে না যায়।<br>
+   তোর মুখের হাসিটা সবসময় এমনই থাকুক।<br>
+   তোর সব স্বপ্ন পূরণ হোক।
+   </p>
+
+   <h3>বন্ধু মানে সারাজীবনের গল্প! 🤝</h3>
+   <div style="font-size:35px">💖🥰💖</div>
+   <h2>LOVE YOU BONDHU ❤️</h2>
+  </div>
+ </div>
+</div>
+
+<script>
+function openGift(){
+ document.getElementById("gift").style.display="block";
+ document.getElementById("openBtn").style.display="none";
+
+ setTimeout(()=>{
+  document.getElementById("box").classList.add("open");
+ },300);
+
+ setTimeout(()=>{
+  document.getElementById("message").style.display="block";
+ },1700);
+
+ for(let i=0;i<35;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=["❤️","💖","🎉","✨","🎈"][i%5];
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDelay=Math.random()*3+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+ }
+}
+</script>
+</body>
+</html>
